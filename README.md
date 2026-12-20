@@ -2,6 +2,8 @@
 
 A production-ready, end-to-end AI search system. Upload PDF, DOCX, or TXT files and ask natural-language questions. Every answer is grounded strictly in the uploaded documents and includes clickable source citations.
 
+![DocSearch AI architecture](docs/architecture.svg)
+
 ---
 
 ## Table of Contents
@@ -41,28 +43,36 @@ A production-ready, end-to-end AI search system. Upload PDF, DOCX, or TXT files 
 
 ## Architecture
 
-```
-┌─────────────────────────────────────────────────────────┐
-│                     Browser (React)                      │
-│  SearchPanel · DocumentsPanel · SettingsPanel · Navbar  │
-└───────────────────────┬─────────────────────────────────┘
-                        │ HTTP /api/*
-┌───────────────────────▼─────────────────────────────────┐
-│               FastAPI Backend (Python)                   │
-│                                                          │
-│  POST /api/documents/upload                              │
-│    └─ DocumentParser → Chunker → Embedder                │
-│         └─ FAISSVectorStore + BM25Store + Registry       │
-│                                                          │
-│  POST /api/search                                        │
-│    └─ Embed query                                        │
-│         ├─ FAISS semantic search  ─┐                     │
-│         └─ BM25 keyword search    ─┴─ RRF fusion         │
-│                                        └─ [reranker]     │
-│                                             └─ Gemini    │
-│                                                  └─ Answer + Citations
-└─────────────────────────────────────────────────────────┘
-```
+![DocSearch AI architecture](docs/architecture.svg)
+
+Two paths share one embedding model and one pair of indexes.
+
+**Write path (once per uploaded file).** The upload is validated on extension, MIME
+type and size, then saved to `data/uploads/` under a UUID filename while the original
+name is kept for citations. The parser turns it into a list of `(page_number, text)`
+tuples: PyMuPDF gives real PDF pages, python-docx groups paragraphs into synthetic
+30-paragraph pages, and a TXT file is split into 3000-character pages. The chunker cuts
+each page into 512-character chunks with 64 characters of overlap, breaking on word
+boundaries and recording the page number and character offsets on every chunk, which
+is what makes a page-level citation possible later. Each chunk is embedded with
+`all-MiniLM-L6-v2` (384 dimensions, L2-normalised) and written to three stores at once:
+a FAISS `IndexFlatIP`, a BM25Okapi corpus, and a JSON document registry. All three
+persist to `data/vectorstore/`, so a restart does not re-ingest anything.
+
+**Read path (once per question).** The question is embedded with the same model, then
+FAISS and BM25 run in parallel, each returning `4 x top_k` candidates. The two ranked
+lists are fused with weighted Reciprocal Rank Fusion (`k = 60`, weight `alpha` on the
+semantic list and `1 - alpha` on the keyword list), which sidesteps the fact that a
+cosine similarity and a BM25 score are not on the same scale. Optionally the top `2 x top_k`
+fused candidates are rescored by a cross-encoder (`ms-marco-MiniLM-L-6-v2`). The top
+`k` passages become citations carrying filename, page number, chunk index and score, and
+are pasted into a Gemini 1.5 Flash prompt whose system message forbids answering from
+anything outside those passages. If the evidence is not there, the model returns a fixed
+no-answer sentence instead of guessing.
+
+Both paths must use the same embedding model: a document and a question only compare
+meaningfully inside one vector space, and swapping the model without re-indexing is the
+single most common way to get a system that returns plausible nonsense.
 
 ### Key design decisions
 
@@ -93,6 +103,23 @@ A production-ready, end-to-end AI search system. Upload PDF, DOCX, or TXT files 
 ---
 
 ## Quick Start (Local)
+
+### See it work in two commands
+
+No API key needed for this part - it exercises ingestion and retrieval, not the LLM.
+
+```bash
+pip install -r backend/requirements.txt     # once: fastapi, sentence-transformers, faiss, rank-bm25
+python evaluation/run_eval_offline.py       # ingests sample_docs/ and prints the results table
+```
+
+To run the full app you need a Gemini key (free tier is fine) for the answer step:
+
+```bash
+cp .env.example .env      # set GEMINI_API_KEY=...
+cd backend && uvicorn app.main:app --reload      # API on :8000, interactive docs at /docs
+cd frontend && npm install && npm run dev        # UI on :5173
+```
 
 ### Prerequisites
 
@@ -395,12 +422,23 @@ DocSearch AI/
 │           └── SettingsPanel.tsx
 │
 ├── evaluation/
-│   ├── eval_dataset.json             # Q&A ground-truth pairs
-│   └── run_eval.py                   # Recall@K, MRR, latency benchmark
+│   ├── eval_dataset.json             # 41 questions with expected documents + passages
+│   ├── run_eval_offline.py           # no server, no API key: prints the results table
+│   └── run_eval.py                   # server run, also scores the generated answers
+│
+├── docs/
+│   ├── architecture.svg
+│   └── architecture.png
 │
 └── sample_docs/
     ├── ai_overview.txt
-    └── ml_concepts.txt
+    ├── ml_concepts.txt
+    ├── vector_databases.txt
+    ├── software_engineering.txt
+    ├── cloud_deployment.txt
+    ├── search_engines.txt
+    ├── data_pipelines.txt
+    └── mlops.txt
 ```
 
 ---
@@ -431,27 +469,58 @@ Tests use a `StubEmbedder` that produces deterministic random vectors without lo
 
 ## Evaluation
 
-The `evaluation/` directory contains:
+The `evaluation/` directory holds a reproducible retrieval benchmark. It runs the real
+ingestion and retrieval code in-process, with no API server and no Gemini key, against a
+small corpus that ships with the repo (`sample_docs/`, 8 plain-text documents on machine
+learning, vector indexes, software engineering, cloud deployment, search engines, data
+pipelines and MLOps).
 
-- `eval_dataset.json` — 10 question/answer pairs with expected source documents
-- `run_eval.py` — measures Recall@K, Precision@K, MRR, answer faithfulness, and latency
+- `eval_dataset.json` - 41 questions: 39 answerable, 2 that must be answered with the
+  no-answer sentinel. Each answerable question lists the documents that answer it and the
+  exact passage phrases that a correct retrieval must surface.
+- `run_eval_offline.py` - ingests `sample_docs/` into a throwaway index, runs every
+  question at four retrieval settings, and prints the table below.
+- `run_eval.py` - the server-based run, which also measures answer fidelity. It needs the
+  API running and a Gemini key, because it scores the generated answer text.
 
 ```bash
-cd backend
-source .venv/bin/activate
-
-# Make sure the backend is running (in another terminal):
-# uvicorn app.main:app --port 8000
-
-# Upload sample docs first, then run:
-python ../evaluation/run_eval.py \
-  --dataset ../evaluation/eval_dataset.json \
-  --api-url http://localhost:8000 \
-  --top-k 5 \
-  --alpha 0.5
+python evaluation/run_eval_offline.py
 ```
 
-The script compares keyword-only (α=0), semantic-only (α=1), and hybrid (α=0.5) modes and prints a comparison table.
+Measured on the bundled corpus (8 documents, 85 chunks, 39 answerable questions),
+retrieval only, single vCPU, no LLM call:
+
+| Retrieval mode | R@1 | R@3 | R@5 | MRR | Passage hit@5 | Passage MRR | Avg latency |
+|---|---|---|---|---|---|---|---|
+| BM25 only (alpha=0.0) | 0.949 | 1.000 | 1.000 | 0.974 | 0.974 | 0.860 | 17 ms |
+| Hybrid (alpha=0.5) | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0.936 | 17 ms |
+| Semantic only (alpha=1.0) | 0.949 | 1.000 | 1.000 | 0.970 | 1.000 | 0.902 | 17 ms |
+| Hybrid + reranker | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0.929 | 314 ms |
+
+How to read it. Recall@k is the share of the expected documents that made the top k, so
+R@5 = 1.000 means the right document was always somewhere in the top five. MRR is
+1/rank of the first correct hit, so it measures ordering, not coverage. Passage hit@5 is
+the stricter test: the retrieved chunk itself had to contain an expected phrase, which is
+what the language model actually gets to read. Passage MRR is the number that separates
+the settings: 0.860 for BM25 alone, 0.902 for semantic alone, 0.936 for fusion, which
+means fusion is the setting that puts the right paragraph, not just the right file, at the
+top.
+
+The interesting part is that the two single-retriever settings fail on different
+questions. BM25 alone returns the machine-learning concepts document for "What is machine
+learning?" and the MLOps document for the canary deployment question, because those words
+appear in more than one file. Semantic alone misses "how do I stop a model from memorising
+its training data" and "difference between precision and recall", where the wording of the
+question is far from the wording of the answer. Fusion gets all 39 questions right at rank
+1, which is exactly what reciprocal rank fusion is for.
+
+The cross-encoder does not improve passage MRR on this corpus (0.929 against 0.936) and
+costs about 18x the retrieval latency, so it stays off by default. It is worth turning on
+when answer quality matters more than a third of a second.
+
+These numbers describe retrieval on this corpus. They are not a claim about answer quality,
+and they are not a benchmark against other systems: the corpus is small, deliberately
+plain, and written in one house style, which makes it easier than a real document set.
 
 ---
 

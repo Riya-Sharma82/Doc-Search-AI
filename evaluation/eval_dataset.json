@@ -2,72 +2,654 @@
   {
     "id": "q01",
     "query": "What is machine learning?",
-    "expected_answer_contains": ["learn", "data", "experience", "programm"],
-    "relevant_docs": ["ai_overview.txt", "ml_concepts.txt"],
-    "relevant_passages_contain": ["machine learning", "automatically learn"]
+    "relevant_docs": [
+      "ai_overview.txt"
+    ],
+    "relevant_passages_contain": [
+      "machine learning (ml) is a subset of ai",
+      "automatically learn and improve from experience"
+    ],
+    "expected_answer_contains": [
+      "learn",
+      "data",
+      "experience",
+      "examples"
+    ]
   },
   {
     "id": "q02",
-    "query": "How does deep learning differ from traditional machine learning?",
-    "expected_answer_contains": ["neural network", "layers", "representation"],
-    "relevant_docs": ["ai_overview.txt"],
-    "relevant_passages_contain": ["deep learning", "neural networks", "multiple levels"]
+    "query": "What makes deep learning different from older machine learning methods?",
+    "relevant_docs": [
+      "ai_overview.txt"
+    ],
+    "relevant_passages_contain": [
+      "deep learning is a subfield of machine learning that uses neural networks with many layers",
+      "multiple levels of abstraction"
+    ],
+    "expected_answer_contains": [
+      "neural network",
+      "layers",
+      "representation"
+    ]
   },
   {
     "id": "q03",
-    "query": "What is gradient descent and how does it work?",
-    "expected_answer_contains": ["loss", "gradient", "optimis", "learning rate"],
-    "relevant_docs": ["ml_concepts.txt"],
-    "relevant_passages_contain": ["gradient descent", "loss function", "learning rate"]
+    "query": "What are transformer architectures used for?",
+    "relevant_docs": [
+      "ai_overview.txt"
+    ],
+    "relevant_passages_contain": [
+      "transformer architectures, introduced in the paper",
+      "self-attention mechanisms to weigh the importance"
+    ],
+    "expected_answer_contains": [
+      "attention",
+      "natural language processing",
+      "BERT",
+      "GPT"
+    ]
   },
   {
     "id": "q04",
-    "query": "What is overfitting and how can it be prevented?",
-    "expected_answer_contains": ["training", "validation", "regularisation", "dropout"],
-    "relevant_docs": ["ml_concepts.txt"],
-    "relevant_passages_contain": ["overfitting", "regularisation", "dropout"]
+    "query": "What ethical problems should a team think about before deploying an AI system?",
+    "relevant_docs": [
+      "ai_overview.txt"
+    ],
+    "relevant_passages_contain": [
+      "ethical questions around bias, fairness, transparency, privacy",
+      "responsible ai development requires diverse teams"
+    ],
+    "expected_answer_contains": [
+      "bias",
+      "fairness",
+      "privacy",
+      "transparency",
+      "accountability"
+    ]
   },
   {
     "id": "q05",
-    "query": "What are transformer architectures and what are they used for?",
-    "expected_answer_contains": ["attention", "NLP", "language", "BERT"],
-    "relevant_docs": ["ai_overview.txt"],
-    "relevant_passages_contain": ["transformer", "attention", "natural language processing"]
+    "query": "What separates supervised learning from unsupervised learning?",
+    "relevant_docs": [
+      "ai_overview.txt"
+    ],
+    "relevant_passages_contain": [
+      "supervised learning, the algorithm is trained on labeled data",
+      "unsupervised learning involves training on unlabeled data"
+    ],
+    "expected_answer_contains": [
+      "labelled",
+      "unlabelled",
+      "clusters"
+    ]
   },
   {
     "id": "q06",
-    "query": "What is semantic search and how does it differ from keyword search?",
-    "expected_answer_contains": ["embedding", "conceptual", "similarity", "keyword"],
-    "relevant_docs": ["ml_concepts.txt"],
-    "relevant_passages_contain": ["semantic search", "keyword search", "cosine similarity"]
+    "query": "How does reinforcement learning train an agent?",
+    "relevant_docs": [
+      "ai_overview.txt"
+    ],
+    "relevant_passages_contain": [
+      "reinforcement learning trains an agent to make decisions",
+      "rewarding desired behaviors and punishing undesired"
+    ],
+    "expected_answer_contains": [
+      "agent",
+      "environment",
+      "reward"
+    ]
   },
   {
     "id": "q07",
-    "query": "What is BM25?",
-    "expected_answer_contains": ["ranking", "keyword", "term frequency", "document length"],
-    "relevant_docs": ["ml_concepts.txt"],
-    "relevant_passages_contain": ["BM25", "Best Match", "probabilistic"]
+    "query": "What does responsible AI development require?",
+    "relevant_docs": [
+      "ai_overview.txt"
+    ],
+    "relevant_passages_contain": [
+      "responsible ai development requires diverse teams, rigorous testing, and thoughtful governance"
+    ],
+    "expected_answer_contains": [
+      "governance",
+      "diverse teams",
+      "testing"
+    ]
   },
   {
     "id": "q08",
-    "query": "Explain Retrieval-Augmented Generation (RAG).",
-    "expected_answer_contains": ["retrieval", "language model", "hallucination", "context"],
-    "relevant_docs": ["ml_concepts.txt"],
-    "relevant_passages_contain": ["Retrieval-Augmented Generation", "RAG", "hallucination"]
+    "query": "What is computer vision used for?",
+    "relevant_docs": [
+      "ai_overview.txt"
+    ],
+    "relevant_passages_contain": [
+      "convolutional neural networks (cnns) are particularly effective for image recognition",
+      "medical imaging, autonomous vehicles, and facial recognition"
+    ],
+    "expected_answer_contains": [
+      "images",
+      "classification",
+      "segmentation"
+    ]
   },
   {
     "id": "q09",
-    "query": "What are the ethical concerns around artificial intelligence?",
-    "expected_answer_contains": ["bias", "fairness", "privacy", "transparency"],
-    "relevant_docs": ["ai_overview.txt"],
-    "relevant_passages_contain": ["ethical", "bias", "privacy"]
+    "query": "How does gradient descent update a model's parameters?",
+    "relevant_docs": [
+      "ml_concepts.txt"
+    ],
+    "relevant_passages_contain": [
+      "gradient descent is an optimisation algorithm used to minimise the loss function",
+      "negative gradient"
+    ],
+    "expected_answer_contains": [
+      "loss",
+      "gradient",
+      "learning rate"
+    ]
   },
   {
     "id": "q10",
+    "query": "What does the learning rate control in gradient descent?",
+    "relevant_docs": [
+      "ml_concepts.txt"
+    ],
+    "relevant_passages_contain": [
+      "the learning rate controls the size of each step",
+      "iteratively moving in the direction of the steepest descent"
+    ],
+    "expected_answer_contains": [
+      "learning rate",
+      "step",
+      "descent"
+    ]
+  },
+  {
+    "id": "q11",
+    "query": "How do I stop a model from memorising its training data instead of learning the pattern?",
+    "relevant_docs": [
+      "ml_concepts.txt"
+    ],
+    "relevant_passages_contain": [
+      "overfitting occurs when a model learns the training data too well",
+      "dropout is a regularisation technique specific to neural networks"
+    ],
+    "expected_answer_contains": [
+      "training",
+      "validation",
+      "regularisation",
+      "dropout"
+    ]
+  },
+  {
+    "id": "q12",
+    "query": "When should I use L1 rather than L2 regularisation?",
+    "relevant_docs": [
+      "ml_concepts.txt"
+    ],
+    "relevant_passages_contain": [
+      "regularisation techniques such as l1 (lasso) and l2 (ridge)",
+      "add penalty terms to the loss function"
+    ],
+    "expected_answer_contains": [
+      "sparsity",
+      "weight decay",
+      "shrinks"
+    ]
+  },
+  {
+    "id": "q13",
+    "query": "How are sentence embeddings compared with each other?",
+    "relevant_docs": [
+      "ml_concepts.txt"
+    ],
+    "relevant_passages_contain": [
+      "sentence embeddings extend this concept to entire sentences",
+      "compared using cosine similarity"
+    ],
+    "expected_answer_contains": [
+      "cosine similarity",
+      "vectors",
+      "sentences"
+    ]
+  },
+  {
+    "id": "q14",
+    "query": "How is semantic search different from keyword search?",
+    "relevant_docs": [
+      "ml_concepts.txt"
+    ],
+    "relevant_passages_contain": [
+      "semantic search finds documents that are conceptually related to a query",
+      "relies on term frequency and exact matching"
+    ],
+    "expected_answer_contains": [
+      "meaning",
+      "embedding",
+      "overlap"
+    ]
+  },
+  {
+    "id": "q15",
+    "query": "What is BM25?",
+    "relevant_docs": [
+      "ml_concepts.txt"
+    ],
+    "relevant_passages_contain": [
+      "bm25 (best match 25) is a widely used probabilistic keyword ranking function",
+      "improves on tf-idf by normalising for document length"
+    ],
+    "expected_answer_contains": [
+      "ranking",
+      "term frequency",
+      "inverse document frequency"
+    ]
+  },
+  {
+    "id": "q16",
+    "query": "What is feature engineering and why does it matter?",
+    "relevant_docs": [
+      "ml_concepts.txt"
+    ],
+    "relevant_passages_contain": [
+      "feature engineering is the process of using domain knowledge",
+      "good features often matter more than the choice of algorithm"
+    ],
+    "expected_answer_contains": [
+      "features",
+      "domain knowledge",
+      "performance"
+    ]
+  },
+  {
+    "id": "q17",
+    "query": "How does retrieval-augmented generation reduce hallucination?",
+    "relevant_docs": [
+      "ml_concepts.txt"
+    ],
+    "relevant_passages_contain": [
+      "retrieval-augmented generation (rag) is a technique that enhances language model outputs",
+      "rag reduces hallucination by grounding the model in retrieved evidence"
+    ],
+    "expected_answer_contains": [
+      "retrieval",
+      "language model",
+      "hallucination",
+      "passages"
+    ]
+  },
+  {
+    "id": "q18",
+    "query": "How does reciprocal rank fusion combine two ranked lists?",
+    "relevant_docs": [
+      "ml_concepts.txt"
+    ],
+    "relevant_passages_contain": [
+      "reciprocal rank fusion (rrf) is a simple but effective method",
+      "without requiring score normalisation"
+    ],
+    "expected_answer_contains": [
+      "rank",
+      "60",
+      "sum"
+    ]
+  },
+  {
+    "id": "q19",
+    "query": "What is k-fold cross-validation?",
+    "relevant_docs": [
+      "ml_concepts.txt"
+    ],
+    "relevant_passages_contain": [
+      "in k-fold cross-validation, the data is divided into k equal-sized subsets",
+      "average performance across folds provides a robust estimate"
+    ],
+    "expected_answer_contains": [
+      "folds",
+      "training",
+      "validation"
+    ]
+  },
+  {
+    "id": "q20",
+    "query": "What is the difference between precision and recall?",
+    "relevant_docs": [
+      "ml_concepts.txt"
+    ],
+    "relevant_passages_contain": [
+      "precision measures the proportion of positive predictions",
+      "recall (sensitivity) measures the proportion of actual positives"
+    ],
+    "expected_answer_contains": [
+      "relevant",
+      "top k",
+      "noise",
+      "coverage"
+    ]
+  },
+  {
+    "id": "q21",
+    "query": "Which metrics are used to evaluate a classification model?",
+    "relevant_docs": [
+      "ml_concepts.txt"
+    ],
+    "relevant_passages_contain": [
+      "for classification: accuracy, precision, recall, f1-score",
+      "area under the roc curve"
+    ],
+    "expected_answer_contains": [
+      "accuracy",
+      "precision",
+      "recall",
+      "f1"
+    ]
+  },
+  {
+    "id": "q22",
+    "query": "What is the difference between exact and approximate nearest neighbour search?",
+    "relevant_docs": [
+      "vector_databases.txt"
+    ],
+    "relevant_passages_contain": [
+      "exact search compares the query against every stored vector",
+      "approximate nearest neighbour search gives up a guarantee of exactness"
+    ],
+    "expected_answer_contains": [
+      "exact",
+      "approximate",
+      "recall",
+      "latency"
+    ]
+  },
+  {
+    "id": "q23",
+    "query": "Why does a graph based index with a sparse upper layer find neighbours so quickly?",
+    "relevant_docs": [
+      "vector_databases.txt"
+    ],
+    "relevant_passages_contain": [
+      "hierarchical navigable small world",
+      "multi layer graph"
+    ],
+    "expected_answer_contains": [
+      "graph",
+      "layers",
+      "neighbours"
+    ]
+  },
+  {
+    "id": "q24",
+    "query": "How can a huge collection of vectors be kept in memory on modest hardware?",
+    "relevant_docs": [
+      "vector_databases.txt"
+    ],
+    "relevant_passages_contain": [
+      "product quantisation compresses vectors",
+      "reduces memory by a large factor"
+    ],
+    "expected_answer_contains": [
+      "memory",
+      "accuracy",
+      "cluster"
+    ]
+  },
+  {
+    "id": "q25",
+    "query": "Which index should I use for a small collection that must be searched exactly?",
+    "relevant_docs": [
+      "vector_databases.txt"
+    ],
+    "relevant_passages_contain": [
+      "flat index does exactly this with a brute force scan",
+      "right choice for a small collection"
+    ],
+    "expected_answer_contains": [
+      "flat",
+      "brute force",
+      "exact"
+    ]
+  },
+  {
+    "id": "q26",
+    "query": "Why is metadata filtering hard on a graph index?",
+    "relevant_docs": [
+      "vector_databases.txt"
+    ],
+    "relevant_passages_contain": [
+      "pre filtering restricts the search space",
+      "graph is not aware of the filter"
+    ],
+    "expected_answer_contains": [
+      "filter",
+      "graph",
+      "selective"
+    ]
+  },
+  {
+    "id": "q27",
+    "query": "Which requirements belong in a specification document, and which are usually left out?",
+    "relevant_docs": [
+      "software_engineering.txt"
+    ],
+    "relevant_passages_contain": [
+      "a functional requirement states a behaviour",
+      "software requirements specification, or srs"
+    ],
+    "expected_answer_contains": [
+      "functional",
+      "non-functional",
+      "acceptance criteria"
+    ]
+  },
+  {
+    "id": "q28",
+    "query": "What are the Scrum ceremonies?",
+    "relevant_docs": [
+      "software_engineering.txt"
+    ],
+    "relevant_passages_contain": [
+      "the sprint begins with sprint planning",
+      "a daily stand-up keeps the team synchronised"
+    ],
+    "expected_answer_contains": [
+      "sprint planning",
+      "stand-up",
+      "review",
+      "retrospective"
+    ]
+  },
+  {
+    "id": "q29",
+    "query": "Why is a test that touches a real database different from a test that replaces its dependencies?",
+    "relevant_docs": [
+      "software_engineering.txt"
+    ],
+    "relevant_passages_contain": [
+      "a unit test exercises one function or class in isolation",
+      "an integration test exercises several components together"
+    ],
+    "expected_answer_contains": [
+      "unit",
+      "integration",
+      "isolation",
+      "database"
+    ]
+  },
+  {
+    "id": "q30",
+    "query": "How does a container differ from a virtual machine?",
+    "relevant_docs": [
+      "cloud_deployment.txt"
+    ],
+    "relevant_passages_contain": [
+      "a virtual machine is a full operating system",
+      "shares the host operating system kernel"
+    ],
+    "expected_answer_contains": [
+      "kernel",
+      "isolation",
+      "memory"
+    ]
+  },
+  {
+    "id": "q31",
+    "query": "What is a canary deployment and when does it roll back?",
+    "relevant_docs": [
+      "cloud_deployment.txt"
+    ],
+    "relevant_passages_contain": [
+      "a canary deployment sends a small percentage of live traffic",
+      "rolls back automatically if the comparison fails"
+    ],
+    "expected_answer_contains": [
+      "canary",
+      "percentage",
+      "roll back"
+    ]
+  },
+  {
+    "id": "q32",
+    "query": "What are the three pillars of observability?",
+    "relevant_docs": [
+      "cloud_deployment.txt"
+    ],
+    "relevant_passages_contain": [
+      "it rests on three pillars",
+      "traces follow a single request across services"
+    ],
+    "expected_answer_contains": [
+      "logs",
+      "metrics",
+      "traces"
+    ]
+  },
+  {
+    "id": "q33",
+    "query": "A service takes forty seconds to load its model; which health check keeps traffic away until it is ready?",
+    "relevant_docs": [
+      "cloud_deployment.txt"
+    ],
+    "relevant_passages_contain": [
+      "a readiness check asks whether it is ready to serve traffic",
+      "a process can be alive while still loading a model"
+    ],
+    "expected_answer_contains": [
+      "readiness",
+      "liveness",
+      "traffic"
+    ]
+  },
+  {
+    "id": "q34",
     "query": "What is the capital of Australia?",
-    "expected_answer_contains": ["couldn't find", "insufficient information"],
     "relevant_docs": [],
     "relevant_passages_contain": [],
+    "expected_answer_contains": [
+      "couldn't find",
+      "insufficient information"
+    ],
     "expects_no_answer": true
+  },
+  {
+    "id": "q35",
+    "query": "What was the company's revenue in the third quarter?",
+    "relevant_docs": [],
+    "relevant_passages_contain": [],
+    "expected_answer_contains": [
+      "couldn't find",
+      "insufficient information"
+    ],
+    "expects_no_answer": true
+  },
+  {
+    "id": "q36",
+    "query": "How does an inverted index make text search fast?",
+    "relevant_docs": [
+      "search_engines.txt"
+    ],
+    "relevant_passages_contain": [
+      "inverted index maps each term",
+      "jump straight from a term to its document list"
+    ],
+    "expected_answer_contains": [
+      "postings",
+      "documents",
+      "term"
+    ]
+  },
+  {
+    "id": "q37",
+    "query": "What does stemming do in a search engine?",
+    "relevant_docs": [
+      "search_engines.txt"
+    ],
+    "relevant_passages_contain": [
+      "stemming reduces a word to its root form"
+    ],
+    "expected_answer_contains": [
+      "root",
+      "running",
+      "runs"
+    ]
+  },
+  {
+    "id": "q38",
+    "query": "What is the difference between batch processing and streaming processing?",
+    "relevant_docs": [
+      "data_pipelines.txt"
+    ],
+    "relevant_passages_contain": [
+      "batch processing collects data over a period",
+      "streaming processing handles each event as it arrives"
+    ],
+    "expected_answer_contains": [
+      "batch",
+      "streaming",
+      "latency"
+    ]
+  },
+  {
+    "id": "q39",
+    "query": "Why does idempotency matter for a data pipeline?",
+    "relevant_docs": [
+      "data_pipelines.txt"
+    ],
+    "relevant_passages_contain": [
+      "idempotency is the property that running a job twice",
+      "duplicate rows on every retry"
+    ],
+    "expected_answer_contains": [
+      "retry",
+      "duplicate",
+      "same result"
+    ]
+  },
+  {
+    "id": "q40",
+    "query": "What is data drift and why does it matter?",
+    "relevant_docs": [
+      "mlops.txt"
+    ],
+    "relevant_passages_contain": [
+      "data drift is a change in the distribution of the input features"
+    ],
+    "expected_answer_contains": [
+      "distribution",
+      "training",
+      "assumptions"
+    ]
+  },
+  {
+    "id": "q41",
+    "query": "What is a shadow deployment?",
+    "relevant_docs": [
+      "mlops.txt"
+    ],
+    "relevant_passages_contain": [
+      "shadow deployment sends real traffic to the candidate"
+    ],
+    "expected_answer_contains": [
+      "traffic",
+      "compared",
+      "users"
+    ]
   }
 ]

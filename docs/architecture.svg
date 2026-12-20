@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="1010" viewBox="0 0 1420 1010" role="img" aria-label="DocSearch AI architecture: ingestion and query paths">
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/></marker></defs>
+<rect width="1420" height="1010" fill="#ffffff"/>
+<text x="40" y="52" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="26" fill="#1f2933" font-weight="bold" text-anchor="start">DocSearch AI</text>
+<text x="40" y="78" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#5b6b7b" font-weight="normal" text-anchor="start">Hybrid document retrieval with grounded, cited answers</text>
+<text x="1380" y="52" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" text-anchor="end">github.com/Riya-Sharma82/Doc-Search-AI</text>
+<rect x="40" y="100" width="660" height="74" rx="10" fill="#eef4ff" stroke="#5b8def" stroke-width="1.6"/>
+<text x="62" y="128" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#1f2933" font-weight="bold" text-anchor="start">Browser - React 18 + TypeScript + Vite</text>
+<text x="62" y="148" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" text-anchor="start">UploadZone · DocumentsPanel · SearchPanel · AnswerCard ·</text>
+<text x="62" y="163" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" text-anchor="start">CitationCard · SettingsPanel (alpha, reranker, doc filter)</text>
+<rect x="720" y="100" width="660" height="74" rx="10" fill="#eef4ff" stroke="#5b8def" stroke-width="1.6"/>
+<text x="742" y="128" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#1f2933" font-weight="bold" text-anchor="start">FastAPI backend - Python 3.11</text>
+<text x="742" y="148" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" text-anchor="start">POST /api/documents/upload · GET /api/documents · DELETE /api/documents/{id}</text>
+<text x="742" y="163" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" text-anchor="start">POST /api/search (top_k, hybrid_alpha, enable_reranker) · GET /api/health</text>
+<line x1="700" y1="137" x2="716" y2="137" stroke="#94a3b8" stroke-width="2.0" marker-end="url(#head)"/>
+<text x="708" y="96" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10" fill="#5b6b7b" font-weight="normal" text-anchor="middle">HTTP /api/*</text>
+<rect x="40" y="206" width="1340" height="246" rx="14" fill="#f6fbf7" stroke="#cfe4d5" stroke-width="1.4"/>
+<text x="64" y="234" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#2f6b45" font-weight="bold" text-anchor="start">WRITE PATH  -  document ingestion</text>
+<text x="1356" y="234" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="11" fill="#5f8a72" font-weight="normal" text-anchor="end">runs once per uploaded file</text>
+<rect x="40" y="596" width="1340" height="268" rx="14" fill="#fdf8f3" stroke="#f0ddc9" stroke-width="1.4"/>
+<text x="64" y="624" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#8a5a2b" font-weight="bold" text-anchor="start">READ PATH  -  question answering</text>
+<text x="1356" y="624" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="11" fill="#a88054" font-weight="normal" text-anchor="end">runs once per question</text>
+<rect x="40" y="474" width="1340" height="100" rx="14" fill="#f4f1fb" stroke="#cbbdea" stroke-width="1.4"/>
+<text x="64" y="502" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#5b3fa0" font-weight="bold" text-anchor="start">PERSISTED STATE  -  data/vectorstore/  (survives restarts)</text>
+<rect x="64" y="262" width="166" height="118" rx="10" fill="#ffffff" stroke="#7fb894" stroke-width="1.6"/>
+<text x="78" y="288" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#1f4d33" font-weight="bold" text-anchor="start">Upload</text>
+<text x="78" y="310" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">PDF / DOCX / TXT</text>
+<text x="78" y="324" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">max 50 MB</text>
+<text x="78" y="338" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">extension + MIME</text>
+<text x="78" y="352" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">check</text>
+<rect x="250" y="262" width="166" height="118" rx="10" fill="#ffffff" stroke="#7fb894" stroke-width="1.6"/>
+<text x="264" y="288" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#1f4d33" font-weight="bold" text-anchor="start">Validate + save</text>
+<text x="264" y="310" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">data/uploads/</text>
+<text x="264" y="324" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">uuid hex filename</text>
+<text x="264" y="338" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">original name kept</text>
+<text x="264" y="352" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">for citations</text>
+<line x1="232" y1="321.0" x2="246" y2="321.0" stroke="#94a3b8" stroke-width="2.0" marker-end="url(#head)"/>
+<rect x="436" y="262" width="166" height="118" rx="10" fill="#ffffff" stroke="#7fb894" stroke-width="1.6"/>
+<text x="450" y="288" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#1f4d33" font-weight="bold" text-anchor="start">Parse</text>
+<text x="450" y="310" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">PyMuPDF (PDF, real</text>
+<text x="450" y="324" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">pages) · python-docx</text>
+<text x="450" y="338" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">(30-para pages) ·</text>
+<text x="450" y="352" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">TXT (3000-char pages)</text>
+<line x1="418" y1="321.0" x2="432" y2="321.0" stroke="#94a3b8" stroke-width="2.0" marker-end="url(#head)"/>
+<rect x="622" y="262" width="166" height="118" rx="10" fill="#ffffff" stroke="#7fb894" stroke-width="1.6"/>
+<text x="636" y="288" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#1f4d33" font-weight="bold" text-anchor="start">Chunk</text>
+<text x="636" y="310" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">512 chars, 64</text>
+<text x="636" y="324" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">overlap, split at</text>
+<text x="636" y="338" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">word boundary; keeps</text>
+<text x="636" y="352" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">page + char offsets</text>
+<line x1="604" y1="321.0" x2="618" y2="321.0" stroke="#94a3b8" stroke-width="2.0" marker-end="url(#head)"/>
+<rect x="808" y="262" width="166" height="118" rx="10" fill="#ffffff" stroke="#7fb894" stroke-width="1.6"/>
+<text x="822" y="288" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#1f4d33" font-weight="bold" text-anchor="start">Embed</text>
+<text x="822" y="310" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">all-MiniLM-L6-v2</text>
+<text x="822" y="324" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">384-dim, L2-</text>
+<text x="822" y="338" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">normalised, batch 64</text>
+<text x="822" y="352" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">(sentence-transformers)</text>
+<line x1="790" y1="321.0" x2="804" y2="321.0" stroke="#94a3b8" stroke-width="2.0" marker-end="url(#head)"/>
+<rect x="994" y="262" width="166" height="118" rx="10" fill="#ffffff" stroke="#7fb894" stroke-width="1.6"/>
+<text x="1008" y="288" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#1f4d33" font-weight="bold" text-anchor="start">Index</text>
+<text x="1008" y="310" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">FAISS IndexFlatIP</text>
+<text x="1008" y="324" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">+ BM25Okapi corpus</text>
+<text x="1008" y="338" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">+ JSON registry,</text>
+<text x="1008" y="352" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">persisted after every</text>
+<text x="1008" y="366" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">write</text>
+<line x1="976" y1="321.0" x2="990" y2="321.0" stroke="#94a3b8" stroke-width="2.0" marker-end="url(#head)"/>
+<rect x="1180" y="262" width="166" height="118" rx="10" fill="#ffffff" stroke="#7fb894" stroke-width="1.6"/>
+<text x="1194" y="288" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#1f4d33" font-weight="bold" text-anchor="start">Ready to query</text>
+<text x="1194" y="310" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">/api/health reports</text>
+<text x="1194" y="324" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">documents_indexed</text>
+<text x="1194" y="338" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">and vector count</text>
+<line x1="1162" y1="321.0" x2="1176" y2="321.0" stroke="#94a3b8" stroke-width="2.0" marker-end="url(#head)"/>
+<line x1="1077.0" y1="384" x2="1077.0" y2="470" stroke="#94a3b8" stroke-width="2.0" marker-end="url(#head)"/>
+<text x="1087.0" y="458" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">write</text>
+<rect x="64" y="516" width="400" height="46" rx="8" fill="#ffffff" stroke="#b3a1dd" stroke-width="1.6"/>
+<text x="76" y="536" font-family="'DejaVu Sans Mono', monospace" font-size="11.5" fill="#432c78" font-weight="bold" text-anchor="start">faiss.index + faiss_meta.pkl</text>
+<text x="76" y="552" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10" fill="#5b6b7b" font-weight="normal" text-anchor="start">IndexFlatIP over L2-normalised vectors</text>
+<rect x="494" y="516" width="400" height="46" rx="8" fill="#ffffff" stroke="#b3a1dd" stroke-width="1.6"/>
+<text x="506" y="536" font-family="'DejaVu Sans Mono', monospace" font-size="11.5" fill="#432c78" font-weight="bold" text-anchor="start">bm25_store.pkl</text>
+<text x="506" y="552" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10" fill="#5b6b7b" font-weight="normal" text-anchor="start">BM25Okapi over tokenised chunks</text>
+<rect x="924" y="516" width="400" height="46" rx="8" fill="#ffffff" stroke="#b3a1dd" stroke-width="1.6"/>
+<text x="936" y="536" font-family="'DejaVu Sans Mono', monospace" font-size="11.5" fill="#432c78" font-weight="bold" text-anchor="start">document_registry.json</text>
+<text x="936" y="552" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10" fill="#5b6b7b" font-weight="normal" text-anchor="start">doc_id -&gt; filename, pages, chunks, upload time</text>
+<line x1="479.5" y1="574" x2="479.5" y2="696" stroke="#94a3b8" stroke-width="2.0" marker-end="url(#head)"/>
+<text x="489.5" y="590" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">read</text>
+<rect x="64" y="700" width="155" height="118" rx="10" fill="#ffffff" stroke="#e0b183" stroke-width="1.6"/>
+<text x="78" y="726" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#7a4a1c" font-weight="bold" text-anchor="start">Question</text>
+<text x="78" y="748" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">user query text</text>
+<text x="78" y="762" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">max 2000 chars</text>
+<text x="78" y="776" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">optional doc_ids</text>
+<text x="78" y="790" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">filter</text>
+<rect x="233" y="700" width="155" height="118" rx="10" fill="#ffffff" stroke="#e0b183" stroke-width="1.6"/>
+<text x="247" y="726" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#7a4a1c" font-weight="bold" text-anchor="start">Embed query</text>
+<text x="247" y="748" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">same MiniLM model</text>
+<text x="247" y="762" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">as ingestion -</text>
+<text x="247" y="776" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">model mismatch is</text>
+<text x="247" y="790" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">the classic bug</text>
+<line x1="221" y1="759.0" x2="229" y2="759.0" stroke="#94a3b8" stroke-width="2.0" marker-end="url(#head)"/>
+<rect x="402" y="700" width="155" height="118" rx="10" fill="#ffffff" stroke="#e0b183" stroke-width="1.6"/>
+<text x="416" y="726" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#7a4a1c" font-weight="bold" text-anchor="start">Hybrid retrieve</text>
+<text x="416" y="748" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">FAISS top 4xk</text>
+<text x="416" y="762" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">BM25 top 4xk</text>
+<text x="416" y="776" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">run in parallel</text>
+<text x="416" y="790" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">(2 threads)</text>
+<line x1="390" y1="759.0" x2="398" y2="759.0" stroke="#94a3b8" stroke-width="2.0" marker-end="url(#head)"/>
+<rect x="571" y="700" width="155" height="118" rx="10" fill="#ffffff" stroke="#e0b183" stroke-width="1.6"/>
+<text x="585" y="726" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#7a4a1c" font-weight="bold" text-anchor="start">Weighted RRF</text>
+<text x="585" y="748" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">score = sum w/(60+rank)</text>
+<text x="585" y="762" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">w = alpha for semantic,</text>
+<text x="585" y="776" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">1-alpha for BM25, so</text>
+<text x="585" y="790" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">no score normalisation</text>
+<line x1="559" y1="759.0" x2="567" y2="759.0" stroke="#94a3b8" stroke-width="2.0" marker-end="url(#head)"/>
+<rect x="740" y="700" width="155" height="118" rx="10" fill="#ffffff" stroke="#e0b183" stroke-width="1.6"/>
+<text x="754" y="726" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#7a4a1c" font-weight="bold" text-anchor="start">Optional rerank</text>
+<text x="754" y="748" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">cross-encoder</text>
+<text x="754" y="762" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">ms-marco-MiniLM-L-6</text>
+<text x="754" y="776" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">scores top 2xk</text>
+<text x="754" y="790" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">pairs</text>
+<line x1="728" y1="759.0" x2="736" y2="759.0" stroke="#94a3b8" stroke-width="2.0" marker-end="url(#head)"/>
+<rect x="909" y="700" width="155" height="118" rx="10" fill="#ffffff" stroke="#e0b183" stroke-width="1.6"/>
+<text x="923" y="726" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#7a4a1c" font-weight="bold" text-anchor="start">Top-k passages</text>
+<text x="923" y="748" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">k default 5,</text>
+<text x="923" y="762" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">each carries filename,</text>
+<text x="923" y="776" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">page number, chunk</text>
+<text x="923" y="790" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">index and score</text>
+<line x1="897" y1="759.0" x2="905" y2="759.0" stroke="#94a3b8" stroke-width="2.0" marker-end="url(#head)"/>
+<rect x="1078" y="700" width="155" height="118" rx="10" fill="#ffffff" stroke="#e0b183" stroke-width="1.6"/>
+<text x="1092" y="726" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#7a4a1c" font-weight="bold" text-anchor="start">Gemini answer</text>
+<text x="1092" y="748" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">gemini-1.5-flash</text>
+<text x="1092" y="762" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">grounded system prompt,</text>
+<text x="1092" y="776" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">12k-char context cap,</text>
+<text x="1092" y="790" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">0.1 temperature</text>
+<line x1="1066" y1="759.0" x2="1074" y2="759.0" stroke="#94a3b8" stroke-width="2.0" marker-end="url(#head)"/>
+<line x1="1235" y1="759.0" x2="1241" y2="759.0" stroke="#94a3b8" stroke-width="2.0" marker-end="url(#head)"/>
+<rect x="1247" y="696" width="110" height="126" rx="10" fill="#fff3e0" stroke="#d98b2b" stroke-width="1.6"/>
+<text x="1302" y="726" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#7a4a1c" font-weight="bold" text-anchor="middle">Answer</text>
+<text x="1258" y="750" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10" fill="#5b6b7b" font-weight="normal" text-anchor="start">inline</text>
+<text x="1258" y="763" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10" fill="#5b6b7b" font-weight="normal" text-anchor="start">[Doc: file,</text>
+<text x="1258" y="776" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10" fill="#5b6b7b" font-weight="normal" text-anchor="start">Page n]</text>
+<text x="1258" y="789" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10" fill="#5b6b7b" font-weight="normal" text-anchor="start">citations</text>
+<text x="1258" y="802" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10" fill="#5b6b7b" font-weight="normal" text-anchor="start">+ passage</text>
+<text x="1258" y="815" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="10" fill="#5b6b7b" font-weight="normal" text-anchor="start">scores</text>
+<text x="1302" y="850" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#5b6b7b" font-weight="normal" text-anchor="middle">else the no-answer</text>
+<text x="1302" y="863" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#5b6b7b" font-weight="normal" text-anchor="middle">sentinel sentence</text>
+<line x1="40" y1="894" x2="1380" y2="894" stroke="#e2e8ee" stroke-width="1"/>
+<text x="40" y="916" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="11.5" fill="#1f2933" font-weight="bold" text-anchor="start">alpha = 1.0</text>
+<text x="112" y="916" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">semantic only</text>
+<text x="230" y="916" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="11.5" fill="#1f2933" font-weight="bold" text-anchor="start">alpha = 0.0</text>
+<text x="302" y="916" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">BM25 only</text>
+<text x="410" y="916" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="11.5" fill="#1f2933" font-weight="bold" text-anchor="start">alpha = 0.5</text>
+<text x="482" y="916" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">default, equal weight</text>
+<text x="660" y="916" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="11.5" fill="#1f2933" font-weight="bold" text-anchor="start">RRF constant k = 60</text>
+<text x="798" y="916" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">candidates before fusion = 4 x top_k</text>
+<text x="40" y="942" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" text-anchor="start">Both paths share one embedding model, so a document and a question always live in the same vector space.</text>
+</svg>
