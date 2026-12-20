@@ -9,3 +9,8 @@ __pycache__/
 .DS_Store
 logs/
 *.log
+
+# Build output and local data
+node_modules/
+backend/data/vectorstore/
+backend/data/uploads/
